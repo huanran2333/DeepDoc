@@ -1,0 +1,18 @@
+# Disposable pgvector instance for pytest, Playwright and public-corpus evaluation.
+# No named or bind volume: stopping this service discards test data only.
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: deepdoc_test
+      POSTGRES_PASSWORD: deepdoc_test_only_password
+      POSTGRES_DB: deepdoc_test
+    ports:
+      - "127.0.0.1:55450:5432"
+    tmpfs:
+      - /var/lib/postgresql/data:size=1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U deepdoc_test -d deepdoc_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

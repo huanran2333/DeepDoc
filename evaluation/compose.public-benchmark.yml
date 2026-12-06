@@ -1,0 +1,18 @@
+# Disposable PostgreSQL instance for the public benchmark and tests.
+name: deepdoc-public-benchmark
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: deepdoc_test
+      POSTGRES_PASSWORD: ${BENCHMARK_POSTGRES_PASSWORD:?Set a benchmark-only password}
+      POSTGRES_DB: deepdoc_test
+    ports:
+      - "127.0.0.1:55450:5432"
+    tmpfs:
+      - /var/lib/postgresql/data:size=1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U deepdoc_test -d deepdoc_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

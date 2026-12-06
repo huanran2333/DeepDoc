@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_DB: deepdoc_evaluation
+      POSTGRES_USER: e2_runner
+      POSTGRES_PASSWORD: ${E2_POSTGRES_PASSWORD:?Evaluation password is required}
+    ports:
+      - "127.0.0.1:${E2_DB_PORT:?Evaluation DB port is required}:5432"
+    volumes:
+      - e2-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U e2_runner -d deepdoc_evaluation"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  model:
+    image: deepdoc-e2-runtime:local
+    command: ["python", "-m", "uvicorn", "mock_provider:app", "--host", "0.0.0.0", "--port", "8001"]
+    volumes:
+      - ./mock_provider.py:/app/mock_provider.py:ro
+    environment:
+      APP_ENV: evaluation
+      E2_MOCK_ONLY: "true"
+  backend:
+    image: deepdoc-e2-runtime:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment: &application
+      APP_ENV: evaluation
+      DATABASE_URL: postgresql+psycopg://e2_runner:${E2_POSTGRES_PASSWORD:?Evaluation password is required}@postgres:5432/deepdoc_evaluation
+      JWT_SECRET: ${E2_JWT_SECRET:?Evaluation JWT secret is required}
+      DOCUMENT_STORAGE_PATH: /app/storage/documents
+      CHAT_MODEL: e2-deterministic
+      CHAT_API_BASE_URL: http://model:8001/v1
+      CHAT_API_KEY: e2-local-only
+      EMBEDDING_MODEL: e2-deterministic-embedding
+      EMBEDDING_API_BASE_URL: http://model:8001/v1
+      EMBEDDING_API_KEY: e2-local-only
+      EMBEDDING_DIMENSION: "1024"
+      E2_RAW_SCHEMA_VERSION: deepdoc-e2-raw-v2
+      E2_CALLBACK_INPUT_ENABLED: "true"
+      E2_MODEL_TRACE_ENABLED: ${E2_DIAGNOSTICS_ENABLED:-true}
+      E2_TRACE_V3_ENABLED: ${E2_DIAGNOSTICS_ENABLED:-true}
+    volumes:
+      - e2-documents:/app/storage/documents
+      - ${E2_RESULT_DIR:?Evaluation artifact directory is required}:/app/e2-results
+    ports:
+      - "127.0.0.1:${E2_APP_PORT:?Evaluation API port is required}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      model:
+        condition: service_started
+  document-worker:
+    image: deepdoc-e2-runtime:local
+    command: ["python", "-m", "app.document_worker"]
+    environment: *application
+    volumes:
+      - e2-documents:/app/storage/documents
+      - ${E2_RESULT_DIR:?Evaluation artifact directory is required}:/app/e2-results
+    depends_on:
+      postgres:
+        condition: service_healthy
+      model:
+        condition: service_started
+volumes:
+  e2-postgres:
+  e2-documents:

@@ -1,0 +1,220 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--chakra-colors-primary);
+  outline-offset: 3px;
+}
+
+.dd-shell-sidebar {
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 28%);
+}
+
+.dd-brand-mark {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(145deg, #3d86ff, #1955dc);
+  color: #fff;
+  box-shadow: 0 6px 15px rgb(37 99 235 / 18%);
+}
+
+.dd-nav-caption,
+.dd-page-eyebrow {
+  color: var(--chakra-colors-muted);
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+}
+
+.dd-nav-caption {
+  display: block;
+  margin: 0 0 0.7rem 0.75rem;
+}
+
+.dd-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.65rem;
+  color: var(--chakra-colors-muted);
+  font-size: 0.85rem;
+  font-weight: 630;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.dd-nav-link:hover {
+  background: var(--chakra-colors-surface);
+  color: var(--chakra-colors-text);
+  transform: translateX(2px);
+}
+
+.dd-nav-link-active,
+.dd-nav-link-active:hover {
+  background: #dfeaff;
+  color: #195bd8;
+}
+
+[data-theme="dark"] .dd-nav-link-active,
+.dark .dd-nav-link-active {
+  background: #23395f;
+  color: #a8c6ff;
+}
+
+.dd-account-avatar,
+.dd-pending-icon {
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--chakra-colors-primary);
+  background: #e8f0ff;
+}
+
+.dd-account-avatar {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.dd-pending-icon {
+  display: flex;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1rem;
+}
+
+.dd-mobile-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(18 32 58 / 45%);
+}
+
+.dd-session-row, .dd-session-active {
+  border-radius: 0.65rem;
+  transition: background 150ms ease;
+}
+.dd-session-row:hover { background: var(--chakra-colors-surface); }
+.dd-session-active { background: #dfeaff; color: #195bd8; }
+[data-theme="dark"] .dd-session-active { background: #23395f; color: #a8c6ff; }
+
+.dd-chat-main { background: var(--chakra-colors-surface); }
+.dd-conversation { width: 100%; max-width: 53rem; margin-inline: auto; }
+.dd-chat-empty-icon, .dd-file-upload-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; border-radius: 1.1rem;
+  color: var(--chakra-colors-primary); background: var(--chakra-colors-background);
+}
+.dd-user-message { padding: 0.78rem 1rem; background: #e8f0ff; border-radius: 1rem 1rem 0.3rem 1rem; font-size: 0.89rem; line-height: 1.7; }
+.dd-assistant-message { padding: 0.35rem 0; font-size: 0.9rem; line-height: 1.72; }
+[data-theme="dark"] .dd-user-message { background: #23395f; }
+.dd-chat-composer {
+  width: 100%; max-width: 53rem; margin-inline: auto; padding: 0.55rem;
+  border: 1px solid var(--chakra-colors-borderStrong);
+  border-radius: 1rem; background: var(--chakra-colors-surface);
+  box-shadow: 0 12px 30px rgb(28 53 101 / 8%);
+}
+.dd-chat-composer textarea { font-size: 0.9rem; line-height: 1.6; }
+.dd-composer-toolbar { padding: 0.1rem 0.25rem 0.2rem; }
+.dd-skill-select {
+  min-width: 8.2rem; max-width: 9.5rem; height: 2rem; padding: 0 1.2rem 0 0.6rem;
+  border: 1px solid var(--chakra-colors-borderStrong); border-radius: 999px;
+  color: var(--chakra-colors-fg); background: var(--chakra-colors-surface);
+  font-size: 0.78rem; cursor: pointer;
+}
+.dd-skill-select:focus-visible { outline: 2px solid var(--chakra-colors-primary); outline-offset: 2px; }
+.dd-composer-send { border-radius: 50% !important; width: 2.25rem; height: 2.25rem; flex-shrink: 0; }
+@media (max-width: 420px) {
+  .dd-composer-toolbar button[aria-label="选择本轮文件"] { max-width: 9rem; overflow: hidden; }
+  .dd-skill-select { min-width: 7.7rem; max-width: 8.1rem; }
+}
+.dd-run-status { display: inline-flex; align-items: center; gap: 0.3rem; }
+.dd-run-status::before { content: ""; width: 0.36rem; height: 0.36rem; border-radius: 50%; background: var(--chakra-colors-primary); }
+.dd-citation-badge { min-width: 1.65rem; height: 1.4rem; padding: 0 0.35rem; margin: 0 0.12rem; border-radius: 0.4rem; vertical-align: baseline; font-size: 0.72rem; font-weight: 700; }
+.dd-sources { color: var(--chakra-colors-secondary); }
+.dd-tool-activity { border-top: 1px solid var(--chakra-colors-border); color: var(--chakra-colors-secondary); }
+.dd-tool-activity > summary { list-style-position: inside; }
+.dd-tool-entry { border-left: 2px solid var(--chakra-colors-borderStrong); background: var(--chakra-colors-background); border-radius: 0 0.5rem 0.5rem 0; }
+.dd-file-dropzone {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  margin-top: 1.75rem; padding: 2rem 1rem; border: 1px dashed;
+  border-radius: 1rem;
+}
+.dd-file-upload-icon { width: 2.8rem; height: 2.8rem; border-radius: 0.8rem; background: #e8f0ff; }
+.dd-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dd-file-picker { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; padding: 0 0.9rem; border: 1px solid var(--chakra-colors-borderStrong); border-radius: 0.5rem; background: var(--chakra-colors-surface); color: var(--chakra-colors-text); font-size: 0.83rem; font-weight: 650; cursor: pointer; }
+.dd-file-picker:hover { border-color: var(--chakra-colors-primary); color: var(--chakra-colors-primary); }
+.dd-file-input:focus-visible + .dd-file-picker { outline: 3px solid var(--chakra-colors-primary); outline-offset: 3px; }
+.dd-workspace-select { color: var(--chakra-colors-text); background: var(--chakra-colors-surface); border: 1px solid var(--chakra-colors-borderStrong); border-radius: 0.5rem; padding: 0.45rem 0.6rem; }
+.dd-workspace-select option { color: var(--chakra-colors-text); background: var(--chakra-colors-surface); }
+.dd-workspace-select:focus-visible { outline: 2px solid var(--chakra-colors-primary); outline-offset: 2px; }
+.dd-document-preview { box-shadow: 0 26px 70px rgb(17 38 78 / 20%); }
+.dd-document-preview-header { background: var(--chakra-colors-surface); }
+.dd-document-preview-body { background: var(--chakra-colors-background); scrollbar-gutter: stable; }
+.dd-extracted-text {
+  min-height: 100%; padding: 1.5rem; border: 1px solid var(--chakra-colors-border);
+  border-radius: 0.8rem; background: var(--chakra-colors-surface);
+  color: var(--chakra-colors-text); font-size: 0.86rem; line-height: 1.85;
+  letter-spacing: 0.005em;
+}
+.dd-pdf-viewport { width: 100%; border: 1px solid var(--chakra-colors-border); border-radius: 0.6rem; background: var(--chakra-colors-background); }
+.dd-pdf-viewport .react-pdf__Document { width: max-content; min-width: 100%; }
+@media (max-width: 600px) {
+  .dd-extracted-text { padding: 1rem; font-size: 0.82rem; line-height: 1.75; }
+}
+.dd-file-table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 0.83rem; }
+.dd-file-table th { text-align: left; color: var(--chakra-colors-muted); background: var(--chakra-colors-background); font-size: 0.74rem; font-weight: 650; }
+.dd-file-table th, .dd-file-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--chakra-colors-border); }
+.dd-file-table tr:last-child td { border-bottom: 0; }
+.dd-file-table tbody tr:hover { background: var(--chakra-colors-background); }
+.dd-file-table td:first-child { max-width: 22rem; }
+.dd-file-type-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 2rem; height: 2rem; border-radius: 0.5rem; color: var(--chakra-colors-primary); background: var(--chakra-colors-background); }
+@media (max-width: 600px) {
+  .dd-file-table { min-width: 0; display: block; }
+  .dd-file-table thead { display: none; }
+  .dd-file-table tbody { display: block; }
+  .dd-file-table tr { display: grid; grid-template-columns: 1fr 1fr; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--chakra-colors-border); }
+  .dd-file-table tr:last-child { border-bottom: 0; }
+  .dd-file-table td { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.3rem 0.15rem; border: 0; min-width: 0; }
+  .dd-file-table td::before { content: attr(data-label); color: var(--chakra-colors-muted); font-size: 0.72rem; }
+  .dd-file-table td[data-label="文件名"] { grid-column: 1 / -1; max-width: none; }
+  .dd-file-table td[data-label="文件名"]::before { display: none; }
+  .dd-file-table td[data-label="分类与标签"] { grid-column: 1 / -1; }
+  .dd-file-table td:last-child { grid-column: 1 / -1; justify-content: flex-end; }
+  .dd-file-table td:last-child::before { margin-right: auto; }
+}
+
+@media (max-width: 390px) {
+  .dd-shell-header { gap: 0.35rem; }
+  .dd-shell-header button { flex-shrink: 0; }
+}
+
+.agent-markdown p { margin: 0.52rem 0; line-height: 1.75; }
+.agent-markdown h1, .agent-markdown h2, .agent-markdown h3 { margin: 1.2rem 0 0.48rem; font-weight: 750; line-height: 1.38; letter-spacing: -0.015em; }
+.agent-markdown h1 { font-size: 1.4rem; }
+.agent-markdown h2 { font-size: 1.2rem; }
+.agent-markdown h3 { font-size: 1.05rem; }
+.agent-markdown ul, .agent-markdown ol { padding-left: 1.4rem; margin: 0.65rem 0; }
+.agent-markdown ul { list-style: disc outside; }
+.agent-markdown ol { list-style: decimal outside; }
+.agent-markdown strong { font-weight: 700; }
+.agent-markdown li { margin: 0.27rem 0; line-height: 1.7; }
+.agent-markdown table { display: block; overflow-x: auto; border-collapse: collapse; max-width: 100%; }
+.agent-markdown th, .agent-markdown td { border: 1px solid var(--chakra-colors-border); padding: 0.46rem 0.7rem; }
+.agent-markdown th { background: var(--chakra-colors-background); font-weight: 700; }
+.agent-markdown pre { overflow-x: auto; padding: 0.6rem; border-radius: 0.35rem; background: var(--chakra-colors-background); }

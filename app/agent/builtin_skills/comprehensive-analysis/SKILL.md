@@ -1,0 +1,8 @@
+---
+name: comprehensive-analysis
+description: Produce a structured analytical report with distinct sourced facts, inferences and unresolved questions when the requested deliverable requires that structure. Not needed for ordinary document Q&A, calculations or concise explanations.
+---
+
+# Comprehensive analysis
+
+Gather only the source facts needed for the requested analysis; do not add facts or unknowns merely to fill the structure. Write each `fact` as one independently checkable assertion fully supported by its cited passages. Split separate sentences, experimental results and assertions needing different passages into separate items. Structured `citation_refs` use positive integers such as `[5, 11]`, while natural-language text uses inline `[5] [11]`. Each `inference` normally expresses one judgment in one sentence. Split a second judgment or sentence with different premises into another item, and list in `fact_indexes` only the facts actually needed for that judgment. Do not attach every related fact to every inference. Do not copy the facts or their citation markers into inference text, because the server derives and displays those verified citations. Distinguish inference from a direct source claim and state its limits. In `unknowns`, record only evidence gaps material to the user's question; distinguish explicit source denial, absence after sufficient coverage and material not checked or supported. A local search miss does not prove document-wide absence. Report conflicts and uncertainty without implying uninspected documents were analyzed. Keep selected-document, knowledge-base and version boundaries; server Evidence checks remain authoritative.

@@ -1,0 +1,54 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local data and generated artifacts
+storage/
+uploads/
+*.db
+*.sqlite*
+*.log
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+
+# Private evaluation material
+evaluation/results/
+evaluation/runs/
+evaluation/v2_local/
+evaluation/reviews/
+evaluation/private/
+evaluation/reports/
+evaluation/experiments/
+evaluation/benchmarks/*
+!evaluation/benchmarks/fastapi_agent_v1.jsonl
+evaluation/corpus/*
+!evaluation/corpus/fastapi_v1/
+!evaluation/corpus/fastapi_v1/**
+**/__pycache__/
+**/*.py[cod]
+
+# Internal planning and exports
+codex_input/
+tasks.md
+AGENTS.md
+docs/design/validation/
+*.zip
+*.diff

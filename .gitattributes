@@ -1,0 +1,5 @@
+evaluation/prompts/*.txt text eol=lf
+evaluation/corpus/fastapi_v1/* text eol=lf
+evaluation/benchmarks/*.jsonl text eol=lf
+*.pdf binary
+*.docx binary

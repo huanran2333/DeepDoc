@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepdoc"
+version = "0.1.0"
+description = "DeepDoc document workspace and evidence-grounded Agent"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.15,<2.0",
+    "deepagents==0.7.40",
+    "fastapi>=0.115,<1.0",
+    "langchain-openai==1.8.3",
+    "langgraph-checkpoint-postgres==3.2.1",
+    "openai>=1.75,<3.0",
+    "openpyxl>=3.1.5,<3.2",
+    "pgvector>=0.3,<1.0",
+    "PyJWT>=2.10,<3.0",
+    "pwdlib[argon2]>=0.2,<1.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "pydantic-settings>=2.6,<3.0",
+    "pypdf>=5.0,<6.0",
+    "python-docx>=1.1,<2.0",
+    "python-pptx>=1.0.2,<1.1",
+    "python-multipart>=0.0.20,<1.0",
+    "sqlalchemy>=2.0,<3.0",
+    "uvicorn[standard]>=0.34,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28,<1.0",
+    "pytest>=8.0,<9.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.agent" = ["builtin_skills/*/SKILL.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

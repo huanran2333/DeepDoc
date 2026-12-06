@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_DB: deepdoc_evaluation
+      POSTGRES_USER: e2_runner
+      POSTGRES_PASSWORD: ${E2_POSTGRES_PASSWORD:?Evaluation password is required}
+    ports:
+      - "127.0.0.1:${E2_DB_PORT:?Evaluation DB port is required}:5432"
+    volumes:
+      - e2-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U e2_runner -d deepdoc_evaluation"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  backend:
+    image: deepdoc-e2-formal-runtime:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment: &application
+      APP_ENV: evaluation
+      DATABASE_URL: postgresql+psycopg://e2_runner:${E2_POSTGRES_PASSWORD:?Evaluation password is required}@postgres:5432/deepdoc_evaluation
+      JWT_SECRET: ${E2_JWT_SECRET:?Evaluation JWT secret is required}
+      DOCUMENT_STORAGE_PATH: /app/storage/documents
+      CHAT_MODEL: ${CHAT_MODEL:?Project Chat model is required}
+      CHAT_API_BASE_URL: ${CHAT_API_BASE_URL:?Project Chat endpoint is required}
+      CHAT_API_KEY: ${CHAT_API_KEY:?Project Chat key is required}
+      CHAT_BACKUP_MODEL: ${CHAT_BACKUP_MODEL:-}
+      CHAT_BACKUP_API_BASE_URL: ${CHAT_BACKUP_API_BASE_URL:-}
+      CHAT_BACKUP_API_KEY: ${CHAT_BACKUP_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:?Project Embedding model is required}
+      EMBEDDING_API_BASE_URL: ${EMBEDDING_API_BASE_URL:?Project Embedding endpoint is required}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:?Project Embedding key is required}
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:?Project Embedding dimension is required}
+      CHUNK_SIZE_CHARS: ${CHUNK_SIZE_CHARS:-1000}
+      CHUNK_OVERLAP_CHARS: ${CHUNK_OVERLAP_CHARS:-200}
+      CHUNKING_VERSION: ${CHUNKING_VERSION:-ddrag-chunking-v1}
+      RETRIEVAL_DEFAULT_TOP_K: ${RETRIEVAL_DEFAULT_TOP_K:-5}
+      MAX_UPLOAD_SIZE_BYTES: ${MAX_UPLOAD_SIZE_BYTES:-10485760}
+      MAX_BATCH_FILES: ${MAX_BATCH_FILES:-10}
+      MAX_BATCH_TOTAL_BYTES: ${MAX_BATCH_TOTAL_BYTES:-52428800}
+      AGENT_MAX_CONCURRENT_RUNS: ${AGENT_MAX_CONCURRENT_RUNS:-2}
+      AGENT_MAX_CONCURRENT_PER_USER: ${AGENT_MAX_CONCURRENT_PER_USER:-1}
+      AGENT_MAX_QUEUED_RUNS: ${AGENT_MAX_QUEUED_RUNS:-8}
+      AGENT_QUEUE_TIMEOUT_SECONDS: ${AGENT_QUEUE_TIMEOUT_SECONDS:-60}
+      AGENT_RUN_TIMEOUT_SECONDS: ${AGENT_RUN_TIMEOUT_SECONDS:-}
+      AGENT_MODEL_TIMEOUT_SECONDS: ${AGENT_MODEL_TIMEOUT_SECONDS:-90}
+      AGENT_MAX_MODEL_CALLS: ${AGENT_MAX_MODEL_CALLS:-16}
+      AGENT_MAX_TOOL_CALLS: ${AGENT_MAX_TOOL_CALLS:-40}
+      AGENT_MAX_TOKENS: ${AGENT_MAX_TOKENS:-}
+      AGENT_ORPHAN_GRACE_SECONDS: ${AGENT_ORPHAN_GRACE_SECONDS:-10}
+      AGENT_ORPHAN_SWEEP_SECONDS: ${AGENT_ORPHAN_SWEEP_SECONDS:-10}
+      DOCUMENT_JOB_LEASE_SECONDS: ${DOCUMENT_JOB_LEASE_SECONDS:-30}
+      DOCUMENT_JOB_HEARTBEAT_SECONDS: ${DOCUMENT_JOB_HEARTBEAT_SECONDS:-5}
+      DOCUMENT_JOB_POLL_SECONDS: ${DOCUMENT_JOB_POLL_SECONDS:-2}
+      DOCUMENT_JOB_MAX_ATTEMPTS: ${DOCUMENT_JOB_MAX_ATTEMPTS:-3}
+      E2_RAW_SCHEMA_VERSION: deepdoc-e2-raw-v2
+      E2_CALLBACK_INPUT_ENABLED: "true"
+      E2_MODEL_TRACE_ENABLED: ${E2_DIAGNOSTICS_ENABLED:-true}
+      E2_TRACE_V3_ENABLED: ${E2_DIAGNOSTICS_ENABLED:-true}
+      E4_UNBOUNDED_EXECUTION: ${E4_UNBOUNDED_EXECUTION:-false}
+    volumes:
+      - e2-documents:/app/storage/documents
+      - ${E2_RESULT_DIR:?Evaluation artifact directory is required}:/app/e2-results
+    ports:
+      - "127.0.0.1:${E2_APP_PORT:?Evaluation API port is required}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  document-worker:
+    image: deepdoc-e2-formal-runtime:local
+    command: ["python", "-m", "app.document_worker"]
+    environment: *application
+    volumes:
+      - e2-documents:/app/storage/documents
+      - ${E2_RESULT_DIR:?Evaluation artifact directory is required}:/app/e2-results
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  e2-postgres:
+  e2-documents:

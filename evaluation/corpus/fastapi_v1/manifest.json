@@ -1,0 +1,42 @@
+{
+  "upstream": "fastapi/fastapi",
+  "commit": "05e6df7e906c3decba377c37548019973f40bf15",
+  "license": "MIT",
+  "files": {
+    "first_steps.md": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/docs/en/docs/tutorial/first-steps.md",
+      "sha256": "d5ad797fb65e7cb856cd6ff8561de588e9e3541e50978d9e8d4d674bfb1bb56c",
+      "bytes": 14113
+    },
+    "path_params.md": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/docs/en/docs/tutorial/path-params.md",
+      "sha256": "3a7d794074c198916ffb114c2b95814cc8e988120663a3876133d82138147279",
+      "bytes": 8961
+    },
+    "query_params.md": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/docs/en/docs/tutorial/query-params.md",
+      "sha256": "e992ad7135f43859d186dfd87b5cdeb47c97251fef7ede0d41c749be2162010e",
+      "bytes": 4850
+    },
+    "request_body.md": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/docs/en/docs/tutorial/body.md",
+      "sha256": "c6a169cc7d6c273457811a905acab92edc2db7755445991ca694aaca57645cbc",
+      "bytes": 6575
+    },
+    "oauth2_jwt.md": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/docs/en/docs/tutorial/security/oauth2-jwt.md",
+      "sha256": "c7c0dfee0213c7cc4c72ef7a088425231cd10787ce651d2acf7aafaf61f69e19",
+      "bytes": 10726
+    },
+    "sql_databases.md": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/docs/en/docs/tutorial/sql-databases.md",
+      "sha256": "1d04c154caa6414de3e496959803d08e5ecce30a8582331a49a6fdbdd59d17c7",
+      "bytes": 15449
+    },
+    "LICENSE.fastapi.txt": {
+      "source": "https://github.com/fastapi/fastapi/blob/05e6df7e906c3decba377c37548019973f40bf15/LICENSE",
+      "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "bytes": 1086
+    }
+  }
+}
